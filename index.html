@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            display: grid;
+            place-content: center;
+            min-height: 100vh;
+            color: white;
+            background-image: linear-gradient(45deg, #00c6ff, #0072ff);
+
+        }
+
+        .card {
+            width: 290px;
+            height: 390px;
+            background: #07182e;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .card img {
+            position: absolute;
+            z-index: 100;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            object-position: center;
+            padding: 8px;
+            border-radius: 20px;
+        }
+        
+        .card::after {
+            content: '';
+            position: absolute;
+            /* background-color: #07182e; */
+            inset: 7px;
+            border-radius: 15px;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            background-image: linear-gradient(180deg, blue, red);
+            height: 135%;
+            animation: rotate 3s linear infinite;
+            transition: all 0.2s ease-in-out;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.VW4Me19C6hDhuR2ZqP16UwHaNK?cb=defcache2&defcache=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+            alt="">
+    </div>
+</body>
+
+</html>
